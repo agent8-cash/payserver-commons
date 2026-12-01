@@ -92,6 +92,7 @@ pub struct CreateRefundRequest {
 /// Payout response.
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "openapi", derive(ToSchema))]
 pub struct PayoutResponse {
     pub id: Uuid,
     pub store_id: Uuid,
@@ -112,6 +113,7 @@ pub struct PayoutResponse {
 /// Payout list response with pagination.
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "openapi", derive(ToSchema))]
 pub struct PayoutListResponse {
     pub total: i64,
     pub payouts: Vec<PayoutResponse>,
@@ -120,6 +122,7 @@ pub struct PayoutListResponse {
 /// Request body for creating a payout.
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "openapi", derive(ToSchema))]
 pub struct CreatePayoutRequest {
     /// Invoice IDs to include in this payout.
     /// If empty, sweeps all settled invoices.
@@ -243,6 +246,18 @@ pub(crate) fn token_decimals(symbol: &str, token_address: Option<&str>) -> u8 {
 /// A default at all is deliberate: client and server deploy separately, so a
 /// response from an older server that omits this must still render rather than
 /// failing the whole list parse.
-fn default_decimals() -> u8 {
-    18
+
+#[cfg(test)]
+#[cfg(feature = "openapi")]
+mod tests {
+    use super::*;
+    use utoipa::ToSchema;
+
+    #[test]
+    fn payout_types_derive_toschema() {
+        assert_eq!(<PayoutResponse as ToSchema>::name(), "PayoutResponse");
+        assert_eq!(<PayoutListResponse as ToSchema>::name(), "PayoutListResponse");
+        assert_eq!(<CreatePayoutRequest as ToSchema>::name(), "CreatePayoutRequest");
+    }
 }
+
