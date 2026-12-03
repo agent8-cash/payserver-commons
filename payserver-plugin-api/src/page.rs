@@ -333,7 +333,7 @@ pub struct Section {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct PageAction {
-    /// Plugin-chosen identifier for this action (e.g., "cancel_subscription")
+    /// Plugin-chosen identifier for this action (e.g., "cancel_action")
     pub action_id: String,
     /// Form field values collected from the form: field_name -> value.
     /// Only present if the form had named fields.
