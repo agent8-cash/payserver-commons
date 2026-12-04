@@ -33,7 +33,6 @@ use serde::{Deserialize, Serialize};
 /// anything the request itself claims.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub enum Viewer {
     Merchant,
     Admin,
@@ -55,7 +54,6 @@ pub enum Viewer {
 /// you without this variant.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub enum PageElement {
     Card(Card),
     /// Plain prose. The thing this vocabulary was missing.
@@ -103,7 +101,6 @@ pub enum PageElement {
 /// A visual tone shared by the elements that carry one (badge, notice).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub enum Tone {
     #[default]
     Neutral,
@@ -118,7 +115,6 @@ pub enum Tone {
 /// itself: ui-kit's enum is free to change shape without a plugin rebuild.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub enum ButtonVariant {
     #[default]
     Primary,
@@ -131,7 +127,6 @@ pub enum ButtonVariant {
 /// Layout direction for a [`Stack`].
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub enum Direction {
     #[default]
     Column,
@@ -139,7 +134,6 @@ pub enum Direction {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Card {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -166,7 +160,6 @@ pub struct Card {
 /// doing, so a client can stay consistent with its own screens.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub enum TextStyle {
     /// Ordinary prose.
     #[default]
@@ -178,7 +171,6 @@ pub enum TextStyle {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Text {
     pub text: String,
     #[serde(default)]
@@ -188,7 +180,6 @@ pub struct Text {
 /// A dashboard summary tile: a label, the number, and how urgently it
 /// matters.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Figure {
     pub label: String,
     pub value: String,
@@ -198,21 +189,18 @@ pub struct Figure {
 
 /// One label and its value.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Field {
     pub label: String,
     pub value: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Fields {
     #[serde(default)]
     pub fields: Vec<Field>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Badge {
     pub text: String,
     #[serde(default)]
@@ -220,7 +208,6 @@ pub struct Badge {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Button {
     pub label: String,
     #[serde(default)]
@@ -243,7 +230,6 @@ pub struct Button {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Table {
     #[serde(default)]
     pub headers: Vec<String>,
@@ -252,14 +238,12 @@ pub struct Table {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Form {
     #[serde(default)]
     pub children: Vec<PageElement>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Input {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -268,7 +252,6 @@ pub struct Input {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Select {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -277,7 +260,6 @@ pub struct Select {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Notice {
     pub text: String,
     #[serde(default)]
@@ -285,7 +267,6 @@ pub struct Notice {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Tab {
     pub label: String,
     #[serde(default)]
@@ -293,14 +274,12 @@ pub struct Tab {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Tabs {
     #[serde(default)]
     pub tabs: Vec<Tab>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Stack {
     #[serde(default)]
     pub direction: Direction,
@@ -309,7 +288,6 @@ pub struct Stack {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Row {
     #[serde(default)]
     pub children: Vec<PageElement>,
@@ -322,7 +300,6 @@ fn default_columns() -> u8 {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Grid {
     #[serde(default = "default_columns")]
     pub columns: u8,
@@ -340,7 +317,6 @@ impl Default for Grid {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct Section {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -357,7 +333,7 @@ pub struct Section {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct PageAction {
-    /// Plugin-chosen identifier for this action (e.g., "cancel_action")
+    /// Plugin-chosen identifier for this action (e.g., "cancel_subscription")
     pub action_id: String,
     /// Form field values collected from the form: field_name -> value.
     /// Only present if the form had named fields.
@@ -657,25 +633,5 @@ mod tests {
         let json = serde_json::to_string(&response).unwrap();
         let parsed: PageActionResponse = serde_json::from_str(&json).unwrap();
         assert_eq!(parsed, response);
-    }
-
-    // Test for OpenAPI schema recursion of PageElement
-    #[test]
-    fn page_element_schema_is_recursive() {
-        // Build a Card with a nested PageElement::Card to test recursion via $ref
-        let schema = <PageElement as utoipa::ToSchema>::schema();
-        // Ensure the generated schema contains a $ref to PageElement within components.schemas
-        let components = schema.components.unwrap();
-        let page_element_schema = components.schemas.get("PageElement").expect("PageElement schema missing");
-        // The Card variant should reference PageElement for its children
-        let card_schema = components.schemas.get("Card").expect("Card schema missing");
-        // In Card schema, children should be an array of $ref to PageElement
-        let children = card_schema.properties.get("children").expect("children missing");
-        match children {
-            utoipa::openapi::RefOr::Ref(r) => {
-                assert!(r.reference.contains("PageElement"), "children ref does not contain PageElement");
-            }
-            _ => panic!("children is not a $ref"),
-        }
     }
 }

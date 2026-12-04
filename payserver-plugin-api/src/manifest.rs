@@ -318,12 +318,12 @@ mod tests {
             slug = "billing"
 
             [[pages]]
-            path = "entity"
-            label = "Entity"
+            path = "subscription"
+            label = "Subscription"
 
             [[pages]]
-            path = "entities"
-            label = "Entities"
+            path = "subscriptions"
+            label = "Subscriptions"
             admin_only = true
         "#
         .parse()
@@ -331,7 +331,7 @@ mod tests {
 
         assert_eq!(manifest.pages.len(), 2);
         assert_eq!(
-            manifest.pages[0].path, "entity",
+            manifest.pages[0].path, "subscription",
             "order is the plugin's, and it is what a menu is built from"
         );
         assert!(
@@ -349,8 +349,8 @@ mod tests {
             kind = "filter"
 
             [[pages]]
-            path = "entities"
-            label = "Entities"
+            path = "subscriptions"
+            label = "Subscriptions"
         "#
         .parse::<Manifest>()
         .unwrap_err();
@@ -366,8 +366,8 @@ mod tests {
             slug = "billing"
 
             [[pages]]
-            path = "entities"
-            label = "Entities"
+            path = "subscriptions"
+            label = "Subscriptions"
         "#
         .parse()
         .unwrap();
@@ -399,8 +399,8 @@ mod tests {
             slug = "billing"
 
             [[pages]]
-            path = "entity"
-            label = "Entity"
+            path = "subscription"
+            label = "Subscription"
         "#
         .parse()
         .unwrap();
@@ -417,8 +417,8 @@ mod tests {
             slug = "billing"
 
             [[pages]]
-            path = "entity"
-            label = "Entity"
+            path = "subscription"
+            label = "Subscription"
             icon = "card"
         "#
         .parse()
@@ -439,8 +439,8 @@ mod tests {
             slug = "billing"
 
             [[pages]]
-            path = "entity"
-            label = "Entity"
+            path = "subscription"
+            label = "Subscription"
             icon = "rocket"
         "#
         .parse()
@@ -477,12 +477,12 @@ mod tests {
             slug = "billing"
 
             [[pages]]
-            path = "entity"
+            path = "subscription"
             label = "Billing"
 
             [[pages]]
-            path = "entities"
-            label = "All merchant entities"
+            path = "subscriptions"
+            label = "All merchant subscriptions"
             placement = "admin_settings"
         "#
         .parse()
