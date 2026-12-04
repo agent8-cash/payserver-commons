@@ -333,7 +333,7 @@ pub struct Section {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "openapi", derive(utoipa::ToSchema))]
 pub struct PageAction {
-    /// Plugin-chosen identifier for this action (e.g., "cancel_subscription")
+    /// Plugin-chosen identifier for this action (e.g., "cancel_action")
     pub action_id: String,
     /// Form field values collected from the form: field_name -> value.
     /// Only present if the form had named fields.
@@ -627,7 +627,7 @@ mod tests {
     fn page_action_response_with_details() {
         let response = PageActionResponse {
             success: false,
-            message: Some("Your subscription could not be cancelled".to_string()),
+            message: Some("Your item could not be cancelled".to_string()),
             reason: Some("invoice_pending".to_string()),
         };
         let json = serde_json::to_string(&response).unwrap();

@@ -277,7 +277,7 @@ mod tests {
         let err = host
             .render(
                 &plugin_id("cash.random.billing"),
-                &request("subscriptions", Viewer::Merchant),
+                &request("items", Viewer::Merchant),
             )
             .await
             .unwrap_err();
