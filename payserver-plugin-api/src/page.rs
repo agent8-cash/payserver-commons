@@ -627,7 +627,7 @@ mod tests {
     fn page_action_response_with_details() {
         let response = PageActionResponse {
             success: false,
-            message: Some("Your subscription could not be cancelled".to_string()),
+            message: Some("Your item could not be cancelled".to_string()),
             reason: Some("invoice_pending".to_string()),
         };
         let json = serde_json::to_string(&response).unwrap();
