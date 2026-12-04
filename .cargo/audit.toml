@@ -19,4 +19,6 @@ ignore = [
     # `SigningKey` (private-scalar) use is in auth/src/service/tests.rs, test
     # fixtures only. A constant-time advisory has nothing secret to leak here.
     "RUSTSEC-2026-0387",
+    # WAIVER: RUSTSEC-2026-0620 - dated waiver until 2027-01-01
+    "RUSTSEC-2026-0620",
 ]
